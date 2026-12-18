@@ -155,7 +155,7 @@ i {
   z-index: -3;
 }
 .backdropIn {
-  animation: fadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 h1,
 h2,
@@ -169,7 +169,7 @@ p {
   flex-direction: column;
   justify-content: center;
   height: 100%;
-  animation: heroIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .context {
   color: #e7e6e5;
@@ -337,7 +337,7 @@ h1.ts-title,
   justify-content: center;
 }
 .likeBtn .likeIcon.pop {
-  animation: likePop 0.34s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+  animation: likePop 0.46s cubic-bezier(0.22, 1.35, 0.36, 1) both;
 }
 .likeBtn[aria-pressed="true"] {
   box-shadow: 0 0 0 1px #f6cb6566, 0 4px 18px #f6cb6530;
@@ -408,7 +408,7 @@ h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .cover span {
   position: absolute;
@@ -467,16 +467,17 @@ dialog,
   box-shadow: 0 14px 72px #0006;
   padding: 0;
 }
-dialog:focus {
+dialog:focus,
+dialog button:focus:not(:focus-visible) {
   outline: none;
 }
 dialog[open] {
-  animation: modalIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: modalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 dialog::backdrop {
   background: #0009;
   backdrop-filter: blur(6px);
-  animation: fadeIn 0.18s ease-out both;
+  animation: fadeIn 0.26s ease-out both;
 }
 .inside,
 .login {
@@ -711,10 +712,12 @@ dialog.synopsisDialog {
 .settingsNotice {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   font-size: 13.5px;
   color: var(--accent);
+  animation: fadeIn 0.28s ease-out both;
 }
 .settingsNotice svg {
   width: 16px;
@@ -906,13 +909,13 @@ input:not([type="checkbox"]) {
 }
 .toast {
   position: fixed;
-  bottom: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
   padding: 8px 14px;
   gap: 10px;
   justify-content: space-between;
-  animation: toastIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: toastIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .toast span {
   overflow: hidden;
@@ -934,7 +937,7 @@ input:not([type="checkbox"]) {
 @keyframes heroIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -1231,9 +1234,13 @@ input:not([type="checkbox"]) {
     gap: 0;
     padding: 9px;
   }
+  main {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
   .spot {
     margin-top: -66px;
-    height: clamp(426px, 78vw, 472px);
+    min-height: clamp(426px, 78vw, 472px);
+    height: auto;
     padding: 144px var(--space) 20px;
     align-items: flex-end;
   }
@@ -1275,6 +1282,11 @@ input:not([type="checkbox"]) {
   }
   .reason {
     font-size: 13px;
+    line-height: 1.4;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
   }
   .tools {
     margin-top: 14px;

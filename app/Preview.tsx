@@ -141,7 +141,7 @@ function Backdrop({ item }: { item: Pick }) {
   }, [item.background, current]);
   useEffect(() => {
     if (!prev) return;
-    const timer = setTimeout(() => setPrev(""), 360);
+    const timer = setTimeout(() => setPrev(""), 580);
     return () => clearTimeout(timer);
   }, [prev]);
   return (
@@ -276,12 +276,20 @@ export default function Preview({ initial }: { initial: Data }) {
     [error, fail] = useState("");
   const [copied, copy] = useState(false),
     [undo, remember] = useState<{ pick: Pick; index: number } | null>(null),
-    [notice, setNotice] = useState("");
+    [notice, setNotice] = useState<{
+      area: "simkl" | "ai";
+      text: string;
+    } | null>(null);
   useEffect(() => {
     if (!undo) return;
     const timer = setTimeout(() => remember(null), 7000);
     return () => clearTimeout(timer);
   }, [undo]);
+  useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => setNotice(null), 4500);
+    return () => clearTimeout(timer);
+  }, [notice]);
   const settings = useRef<HTMLDialogElement>(null);
   const details = useRef<HTMLDialogElement>(null);
   const info = useRef<HTMLDivElement>(null);
@@ -302,7 +310,7 @@ export default function Preview({ initial }: { initial: Data }) {
   function open(name: string) {
     show(name);
     setListFilter("");
-    setNotice("");
+    setNotice(null);
     copy(false);
     const el = settings.current;
     if (el) {
@@ -411,7 +419,7 @@ export default function Preview({ initial }: { initial: Data }) {
     ].includes(action);
     if (!fast && busy) return false;
     fail("");
-    setNotice("");
+    setNotice(null);
     if (fast) {
       const seq = ++seqRef.current;
       const snapshot = data;
@@ -473,8 +481,10 @@ export default function Preview({ initial }: { initial: Data }) {
       if (!res.ok) throw Error();
       const result: Data = await res.json();
       set(result);
-      if (action === "refresh") setNotice("SIMKL synced.");
-      if (action === "rerank") setNotice("Both rows regenerated.");
+      if (action === "refresh")
+        setNotice({ area: "simkl", text: "SIMKL synced." });
+      if (action === "rerank")
+        setNotice({ area: "ai", text: "Both rows regenerated." });
       if (action === "disconnect") {
         remember(null);
         select("");
@@ -644,7 +654,7 @@ export default function Preview({ initial }: { initial: Data }) {
         aria-labelledby="modalHeading"
         onClose={() => {
           show("Settings");
-          setNotice("");
+          setNotice(null);
         }}
         onClick={(e) => {
           if (e.target === settings.current) settings.current.close();
@@ -666,7 +676,7 @@ export default function Preview({ initial }: { initial: Data }) {
               <button
                 aria-label="Back to settings"
                 onClick={() => {
-                  setNotice("");
+                  setNotice(null);
                   show("Settings");
                 }}
               >
@@ -810,6 +820,12 @@ export default function Preview({ initial }: { initial: Data }) {
                       Disconnect
                     </button>
                   </div>
+                  {notice?.area === "simkl" && (
+                    <p className="settingsNotice" role="status">
+                      <Check />
+                      {notice.text}
+                    </p>
+                  )}
                 </>
               ) : data.configured ? (
                 <form method="post" action="/api/connect">
@@ -890,10 +906,10 @@ export default function Preview({ initial }: { initial: Data }) {
                   {busy ? "Regenerating…" : "Regenerate AI picks"}
                 </button>
               )}
-              {notice && (
+              {notice?.area === "ai" && (
                 <p className="settingsNotice" role="status">
                   <Check />
-                  {notice}
+                  {notice.text}
                 </p>
               )}
               {data.ai !== (data.modelSettings.model ?? "Local ranking") && (
