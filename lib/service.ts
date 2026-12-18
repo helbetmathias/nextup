@@ -49,6 +49,10 @@ export function view(s: State) {
       process.env.SIMKL_CLIENT_SECRET,
     ),
     manifest: origin() + "/addon/" + s.install + "/manifest.json",
+    liked: s.pool
+      .filter((t) => s.feedback[t.id] === "like")
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((t) => ({ name: t.name, id: t.id, kind: t.kind })),
     hidden: s.pool
       .filter((t) => s.feedback[t.id] === "hide")
       .sort((a, b) => a.name.localeCompare(b.name))

@@ -233,7 +233,9 @@ export default function Preview({ initial }: { initial: Data }) {
   const details = useRef<HTMLDialogElement>(null);
   const info = useRef<HTMLDivElement>(null);
   const [panel, show] = useState("Settings");
-  const [hiddenFilter, setHiddenFilter] = useState("");
+  const [listFilter, setListFilter] = useState("");
+  const queueRef = useRef<Promise<unknown>>(Promise.resolve());
+  const seqRef = useRef(0);
   const titles = [...data.rows.series, ...data.rows.movie];
   const t = titles.find((t) => t.id === active) ?? titles[0];
   const liked = t && data.feedback[t.id] === "like";
@@ -246,14 +248,110 @@ export default function Preview({ initial }: { initial: Data }) {
   }
   function open(name: string) {
     show(name);
-    setHiddenFilter("");
+    setListFilter("");
     copy(false);
     settings.current?.showModal();
   }
+  function optimistic(
+    cur: Data,
+    action: string,
+    id?: string,
+    value?: boolean,
+  ): Data {
+    const feedback = { ...cur.feedback };
+    let liked = cur.liked;
+    let hidden = cur.hidden;
+    let rows = cur.rows;
+    let anime = cur.anime;
+    const item =
+      id
+        ? [...cur.rows.series, ...cur.rows.movie].find((x) => x.id === id)
+        : undefined;
+    if (action === "anime" && typeof value === "boolean") {
+      anime = value;
+      if (!value) {
+        rows = {
+          series: cur.rows.series.filter((x) => !x.anime),
+          movie: cur.rows.movie.filter((x) => !x.anime),
+        };
+      }
+    } else if (action === "like" && id) {
+      feedback[id] = "like";
+      hidden = cur.hidden.filter((x) => x.id !== id);
+      if (item && !cur.liked.some((x) => x.id === id)) {
+        liked = [...cur.liked, { id, name: item.name, kind: item.kind }].sort(
+          (a, b) => a.name.localeCompare(b.name),
+        );
+      }
+    } else if (action === "hide" && id) {
+      feedback[id] = "hide";
+      liked = cur.liked.filter((x) => x.id !== id);
+      rows = {
+        series: cur.rows.series.filter((x) => x.id !== id),
+        movie: cur.rows.movie.filter((x) => x.id !== id),
+      };
+      if (item && !cur.hidden.some((x) => x.id === id)) {
+        hidden = [...cur.hidden, { id, name: item.name, kind: item.kind }].sort(
+          (a, b) => a.name.localeCompare(b.name),
+        );
+      }
+    } else if (action === "clear" && id) {
+      delete feedback[id];
+      liked = cur.liked.filter((x) => x.id !== id);
+      hidden = cur.hidden.filter((x) => x.id !== id);
+    } else if (action === "clear-all-hidden") {
+      for (const [k, v] of Object.entries(feedback))
+        if (v === "hide") delete feedback[k];
+      hidden = [];
+    } else if (action === "clear-all-liked") {
+      for (const [k, v] of Object.entries(feedback))
+        if (v === "like") delete feedback[k];
+      liked = [];
+    }
+    return { ...cur, anime, feedback, liked, hidden, rows };
+  }
   async function save(action: string, id?: string, value?: boolean) {
-    if (busy) return false;
-    wait(true);
+    const fast = [
+      "like",
+      "hide",
+      "clear",
+      "clear-all-hidden",
+      "clear-all-liked",
+      "anime",
+    ].includes(action);
+    if (!fast && busy) return false;
     fail("");
+    if (fast) {
+      const seq = ++seqRef.current;
+      const snapshot = data;
+      const hiddenPick =
+        action === "hide" && id
+          ? titles.find((x) => x.id === id) ?? t
+          : null;
+      set((cur) => optimistic(cur, action, id, value));
+      if (action === "hide" && hiddenPick) remember(hiddenPick);
+      if (action === "clear" || action === "clear-all-hidden") remember(null);
+      const run = queueRef.current.then(async () => {
+        const res = await fetch("/api/edit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action, id, value }),
+        });
+        if (!res.ok) throw Error();
+        const result: Data = await res.json();
+        if (seq === seqRef.current) set(result);
+        return true;
+      });
+      queueRef.current = run.catch(() => false);
+      try {
+        return await run;
+      } catch {
+        if (seq === seqRef.current) set(snapshot);
+        fail("Could not save. Please retry.");
+        return false;
+      }
+    }
+    wait(true);
     try {
       const endpoint =
         action === "refresh"
@@ -269,15 +367,11 @@ export default function Preview({ initial }: { initial: Data }) {
       if (!res.ok) throw Error();
       const result: Data = await res.json();
       set(result);
-      if (action === "hide") remember(t);
-      if (
-        action === "clear" ||
-        action === "clear-all-hidden" ||
-        action === "disconnect"
-      )
+      if (action === "disconnect") {
         remember(null);
+        select("");
+      }
       if (action === "rotate") copy(false);
-      if (action === "disconnect") select("");
       return true;
     } catch {
       fail("Could not save. Please retry.");
@@ -441,12 +535,16 @@ export default function Preview({ initial }: { initial: Data }) {
         <div className="inside">
           <div
             className={
-              panel === "AI model" || panel === "Hidden titles"
+              panel === "AI model" ||
+              panel === "Hidden titles" ||
+              panel === "Liked titles"
                 ? "heading pickerHeading"
                 : "heading"
             }
           >
-            {(panel === "AI model" || panel === "Hidden titles") && (
+            {(panel === "AI model" ||
+              panel === "Hidden titles" ||
+              panel === "Liked titles") && (
               <button
                 aria-label="Back to settings"
                 onClick={() => show("Settings")}
@@ -465,6 +563,66 @@ export default function Preview({ initial }: { initial: Data }) {
           {error && <p role="alert">{error}</p>}
           {panel === "AI model" ? (
             <ModelPicker data={data} onSave={set} />
+          ) : panel === "Liked titles" ? (
+            <div className="hiddenPanel">
+              {data.liked.length > 6 && (
+                <input
+                  className="hiddenSearch"
+                  type="search"
+                  placeholder="Filter liked titles…"
+                  aria-label="Filter liked titles"
+                  value={listFilter}
+                  onChange={(e) => setListFilter(e.target.value)}
+                />
+              )}
+              {data.liked.length === 0 ? (
+                <p className="metaNote">No liked titles yet.</p>
+              ) : (
+                <>
+                  <div className="hiddenList">
+                    {data.liked
+                      .filter((x) =>
+                        x.name
+                          .toLowerCase()
+                          .includes(listFilter.trim().toLowerCase()),
+                      )
+                      .map((x) => (
+                        <div className="hiddenRow" key={x.id}>
+                          <div className="hiddenName">
+                            <span>{x.name}</span>
+                            <small>
+                              {x.kind === "series" ? "Series" : "Movie"}
+                            </small>
+                          </div>
+                          <button
+                            className="glass compact"
+                            disabled={busy}
+                            onClick={() => save("clear", x.id)}
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      ))}
+                  </div>
+                  {data.liked.length > 1 && (
+                    <button
+                      className="danger fullBtn"
+                      disabled={busy}
+                      onClick={() => {
+                        if (
+                          confirm(
+                            `Remove all ${data.liked.length} liked titles?`,
+                          )
+                        )
+                          save("clear-all-liked");
+                      }}
+                    >
+                      Clear all ({data.liked.length})
+                    </button>
+                  )}
+                </>
+              )}
+            </div>
           ) : panel === "Hidden titles" ? (
             <div className="hiddenPanel">
               {data.hidden.length > 6 && (
@@ -473,8 +631,8 @@ export default function Preview({ initial }: { initial: Data }) {
                   type="search"
                   placeholder="Filter hidden titles…"
                   aria-label="Filter hidden titles"
-                  value={hiddenFilter}
-                  onChange={(e) => setHiddenFilter(e.target.value)}
+                  value={listFilter}
+                  onChange={(e) => setListFilter(e.target.value)}
                 />
               )}
               {data.hidden.length === 0 ? (
@@ -486,7 +644,7 @@ export default function Preview({ initial }: { initial: Data }) {
                       .filter((x) =>
                         x.name
                           .toLowerCase()
-                          .includes(hiddenFilter.trim().toLowerCase()),
+                          .includes(listFilter.trim().toLowerCase()),
                       )
                       .map((x) => (
                         <div className="hiddenRow" key={x.id}>
@@ -599,12 +757,26 @@ export default function Preview({ initial }: { initial: Data }) {
                     onChange={() => save("anime", undefined, !data.anime)}
                   />
                 </label>
+                {data.liked.length > 0 && (
+                  <button
+                    className="aiLink"
+                    disabled={busy}
+                    onClick={() => {
+                      setListFilter("");
+                      show("Liked titles");
+                    }}
+                  >
+                    <span>Liked titles</span>
+                    <span>{data.liked.length}</span>
+                    <ChevronRight />
+                  </button>
+                )}
                 {data.hidden.length > 0 && (
                   <button
                     className="aiLink"
                     disabled={busy}
                     onClick={() => {
-                      setHiddenFilter("");
+                      setListFilter("");
                       show("Hidden titles");
                     }}
                   >

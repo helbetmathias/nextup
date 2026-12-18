@@ -163,6 +163,11 @@ export async function POST(req: NextRequest, { params }: Context) {
         if (val === "hide") delete x.feedback[id];
       }
     }
+    if (data.action === "clear-all-liked") {
+      for (const [id, val] of Object.entries(x.feedback)) {
+        if (val === "like") delete x.feedback[id];
+      }
+    }
     if (data.action === "disconnect") {
       const spend = x.spend;
       for (const k of Object.keys(x)) Reflect.deleteProperty(x, k);

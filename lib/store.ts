@@ -86,7 +86,13 @@ export function open(value: string, key: Buffer): State {
   );
 }
 let db: ReturnType<typeof postgres> | undefined;
-let ready: Promise<unknown> | undefined;
+async function initTable(
+  sql: ReturnType<typeof postgres>,
+  key: Buffer,
+) {
+  await sql`CREATE TABLE IF NOT EXISTS nextup_state(owner text primary key,payload text not null)`;
+  await sql`INSERT INTO nextup_state VALUES('owner',${commit(empty(), key)}) ON CONFLICT DO NOTHING`;
+}
 type Edit = (s: State) => void;
 export async function store(edit?: Edit): Promise<State> {
   const key = await secret();
@@ -94,36 +100,41 @@ export async function store(edit?: Edit): Promise<State> {
     const sql = (db ??= postgres(process.env.DATABASE_URL, {
       max: 3,
       prepare: false,
-      idle_timeout: 15,
+      idle_timeout: 20,
     }));
-    ready ??=
-      sql`CREATE TABLE IF NOT EXISTS nextup_state(owner text primary key,payload text not null)`
-        .then(
-          () =>
-            sql`INSERT INTO nextup_state VALUES('owner',${commit(empty(), key)}) ON CONFLICT DO NOTHING`,
-        )
-        .catch((e) => {
-          ready = undefined;
-          throw e;
-        });
-    await ready;
-    if (!edit)
-      return open(
-        (await sql`SELECT payload FROM nextup_state WHERE owner='owner'`)[0]
-          .payload,
-        key,
-      );
-    return sql.begin(async (tx) => {
-      const s = open(
-        (
-          await tx`SELECT payload FROM nextup_state WHERE owner='owner' FOR UPDATE`
-        )[0].payload,
-        key,
-      );
-      edit(s);
-      await tx`UPDATE nextup_state SET payload=${commit(s, key)} WHERE owner='owner'`;
-      return s;
-    });
+    if (!edit) {
+      try {
+        const rows =
+          await sql`SELECT payload FROM nextup_state WHERE owner='owner'`;
+        if (rows[0]) return open(rows[0].payload, key);
+      } catch (e: any) {
+        if (e?.code !== "42P01") throw e;
+      }
+      await initTable(sql, key);
+      const rows =
+        await sql`SELECT payload FROM nextup_state WHERE owner='owner'`;
+      return open(rows[0].payload, key);
+    }
+    const runTx = () =>
+      sql.begin(async (tx) => {
+        const rows =
+          await tx`SELECT payload FROM nextup_state WHERE owner='owner' FOR UPDATE`;
+        if (!rows[0]) return null;
+        const s = open(rows[0].payload, key);
+        edit(s);
+        await tx`UPDATE nextup_state SET payload=${commit(s, key)} WHERE owner='owner'`;
+        return s;
+      });
+    try {
+      const updated = await runTx();
+      if (updated) return updated;
+    } catch (e: any) {
+      if (e?.code !== "42P01") throw e;
+    }
+    await initTable(sql, key);
+    const updated = await runTx();
+    if (!updated) throw Error("State row missing");
+    return updated;
   }
   if (!local()) throw Error("Configure DATABASE_URL");
   const file = dir + "/state";
