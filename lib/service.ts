@@ -51,12 +51,32 @@ export function view(s: State) {
     manifest: origin() + "/addon/" + s.install + "/manifest.json",
     liked: s.pool
       .filter((t) => s.feedback[t.id] === "like")
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .map((t) => ({ name: t.name, id: t.id, kind: t.kind })),
+      .sort(
+        (a, b) =>
+          (s.feedbackAt?.[b.id] || 0) - (s.feedbackAt?.[a.id] || 0) ||
+          a.name.localeCompare(b.name),
+      )
+      .map((t) => ({
+        name: t.name,
+        id: t.id,
+        kind: t.kind,
+        year: t.year,
+        poster: t.poster,
+      })),
     hidden: s.pool
       .filter((t) => s.feedback[t.id] === "hide")
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .map((t) => ({ name: t.name, id: t.id, kind: t.kind })),
+      .sort(
+        (a, b) =>
+          (s.feedbackAt?.[b.id] || 0) - (s.feedbackAt?.[a.id] || 0) ||
+          a.name.localeCompare(b.name),
+      )
+      .map((t) => ({
+        name: t.name,
+        id: t.id,
+        kind: t.kind,
+        year: t.year,
+        poster: t.poster,
+      })),
   };
 }
 // Apply a new choice to the existing pool, without syncing SIMKL or rebuilding TMDB.

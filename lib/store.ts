@@ -18,6 +18,7 @@ export interface State extends Preferences {
   error?: string;
   rotation: string[];
   boosts: Record<string, number>;
+  feedbackAt?: Record<string, number>;
   reasons?: Record<string, string>;
   discoveries?: Record<string, boolean>;
   spend?: { month: string; reserved: number };

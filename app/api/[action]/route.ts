@@ -160,12 +160,18 @@ export async function POST(req: NextRequest, { params }: Context) {
     if (data.action === "rotate") x.install = random();
     if (data.action === "clear-all-hidden") {
       for (const [id, val] of Object.entries(x.feedback)) {
-        if (val === "hide") delete x.feedback[id];
+        if (val === "hide") {
+          delete x.feedback[id];
+          if (x.feedbackAt) delete x.feedbackAt[id];
+        }
       }
     }
     if (data.action === "clear-all-liked") {
       for (const [id, val] of Object.entries(x.feedback)) {
-        if (val === "like") delete x.feedback[id];
+        if (val === "like") {
+          delete x.feedback[id];
+          if (x.feedbackAt) delete x.feedbackAt[id];
+        }
       }
     }
     if (data.action === "disconnect") {
@@ -174,12 +180,18 @@ export async function POST(req: NextRequest, { params }: Context) {
       Object.assign(x, empty(), { spend });
     }
     if (typeof data.id !== "string" || !/^tt\d{7,10}$/.test(data.id)) return;
-    if (data.action === "clear") delete x.feedback[data.id];
+    if (data.action === "clear") {
+      delete x.feedback[data.id];
+      if (x.feedbackAt) delete x.feedbackAt[data.id];
+    }
     if (
       (data.action === "like" || data.action === "hide") &&
       x.pool.some((t) => t.id === data.id)
-    )
+    ) {
       x.feedback[data.id] = data.action;
+      x.feedbackAt ??= {};
+      x.feedbackAt[data.id] = Date.now();
+    }
   });
   return Response.json(view(s));
 }

@@ -44,10 +44,13 @@ button {
   padding: 10px;
   border-radius: 10px;
   font-weight: 600;
-  transition: background 0.16s;
+  transition: background 0.16s, transform 0.12s ease, opacity 0.16s, border-color 0.16s;
 }
 button:hover {
   background: #ffffff24;
+}
+button:active:not(:disabled) {
+  transform: scale(0.97);
 }
 button:disabled {
   opacity: 0.6;
@@ -148,6 +151,12 @@ i {
   width: min(72%, 285cqh);
   mask-image: linear-gradient(to right, transparent 0%, black 32%);
 }
+.backdropPrev {
+  z-index: -3;
+}
+.backdropIn {
+  animation: fadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 h1,
 h2,
 h3,
@@ -160,6 +169,7 @@ p {
   flex-direction: column;
   justify-content: center;
   height: 100%;
+  animation: heroIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .context {
   color: #e7e6e5;
@@ -321,6 +331,17 @@ h1.ts-title,
 .primary:hover {
   background: #ffde8e;
 }
+.likeBtn .likeIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.likeBtn .likeIcon.pop {
+  animation: likePop 0.34s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
+.likeBtn[aria-pressed="true"] {
+  box-shadow: 0 0 0 1px #f6cb6566, 0 4px 18px #f6cb6530;
+}
 .shelf {
   margin-bottom: clamp(10px, 1.35svh, 22px);
 }
@@ -341,6 +362,14 @@ h2 {
   padding: 5px;
   border-radius: 50%;
 }
+.heading button.navArrow:disabled {
+  opacity: 0.26;
+  cursor: default;
+  border-color: #ffffff18;
+}
+.heading button.navArrow:disabled:hover {
+  background: none;
+}
 .strip {
   display: flex;
   gap: var(--gap);
@@ -360,6 +389,9 @@ h2 {
   scroll-snap-align: start;
   padding: 0;
 }
+.tile:active:not(:disabled) {
+  transform: none;
+}
 .tile:hover {
   background: none;
 }
@@ -369,13 +401,14 @@ h2 {
   border-radius: 10px;
   position: relative;
   aspect-ratio: 2/3;
+  transition: outline-color 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .cover img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.25s;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .cover span {
   position: absolute;
@@ -434,9 +467,16 @@ dialog,
   box-shadow: 0 14px 72px #0006;
   padding: 0;
 }
+dialog:focus {
+  outline: none;
+}
+dialog[open] {
+  animation: modalIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 dialog::backdrop {
   background: #0009;
   backdrop-filter: blur(6px);
+  animation: fadeIn 0.18s ease-out both;
 }
 .inside,
 .login {
@@ -623,6 +663,8 @@ dialog.synopsisDialog {
   padding-right: 10px;
   margin-right: -10px;
   scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff30 transparent;
 }
 .hiddenRow {
   display: flex;
@@ -635,6 +677,20 @@ dialog.synopsisDialog {
 }
 .hiddenRow:last-child {
   border-bottom: none;
+}
+.hiddenLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.miniPoster {
+  width: 34px;
+  height: 50px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #23262e;
+  flex-shrink: 0;
 }
 .hiddenName {
   display: flex;
@@ -651,6 +707,18 @@ dialog.synopsisDialog {
 .hiddenName small {
   color: var(--muted);
   font-size: 12px;
+}
+.settingsNotice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  color: var(--accent);
+}
+.settingsNotice svg {
+  width: 16px;
+  height: 16px;
 }
 .compact {
   padding: 7px 12px;
@@ -844,9 +912,65 @@ input:not([type="checkbox"]) {
   padding: 8px 14px;
   gap: 10px;
   justify-content: space-between;
+  animation: toastIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.toast span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .toast button {
   color: var(--accent);
+  flex-shrink: 0;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes likePop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 @media (min-width: 1550px) {
   :root {
@@ -1196,7 +1320,10 @@ input:not([type="checkbox"]) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
+    animation: none !important;
   }
 }
