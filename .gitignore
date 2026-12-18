@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.vercel/
+.env*
+!.env.example
+.nextup/
+.tmp/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+PLAN.md
+.taste-skill/

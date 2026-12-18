@@ -1,0 +1,8 @@
+.nextup
+.taste-skill
+.tmp
+.env*
+PLAN.md
+tests
+*.log
+*.tsbuildinfo

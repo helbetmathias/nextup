@@ -1,0 +1,1043 @@
+[
+  {
+    "id": "tt0083658",
+    "kind": "movie",
+    "name": "Blade Runner",
+    "genres": [
+      "Action",
+      "Drama",
+      "Sci-Fi"
+    ],
+    "year": 1982,
+    "rating": 8.1,
+    "anime": false
+  },
+  {
+    "id": "tt0088513",
+    "kind": "series",
+    "name": "The Equalizer",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "year": 1985,
+    "rating": 7.8,
+    "anime": false
+  },
+  {
+    "id": "tt0095016",
+    "kind": "movie",
+    "name": "Die Hard",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "year": 1988,
+    "rating": 8.2,
+    "anime": false
+  },
+  {
+    "id": "tt0099685",
+    "kind": "movie",
+    "name": "GoodFellas",
+    "genres": [
+      "Biography",
+      "Crime",
+      "Drama"
+    ],
+    "year": 1990,
+    "rating": 8.7,
+    "anime": false
+  },
+  {
+    "id": "tt0102926",
+    "kind": "movie",
+    "name": "The Silence of the Lambs",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Horror"
+    ],
+    "year": 1991,
+    "rating": 8.6,
+    "anime": false
+  },
+  {
+    "id": "tt0110413",
+    "kind": "movie",
+    "name": "Léon: The Professional",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "year": 1994,
+    "rating": 8.5,
+    "anime": false
+  },
+  {
+    "id": "tt0110912",
+    "kind": "movie",
+    "name": "Pulp Fiction",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "year": 1994,
+    "rating": 8.8,
+    "anime": false
+  },
+  {
+    "id": "tt0111161",
+    "kind": "movie",
+    "name": "The Shawshank Redemption",
+    "genres": [
+      "Drama"
+    ],
+    "year": 1994,
+    "rating": 9.3,
+    "anime": false
+  },
+  {
+    "id": "tt0113277",
+    "kind": "movie",
+    "name": "Heat",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "year": 1995,
+    "rating": 8.3,
+    "anime": false
+  },
+  {
+    "id": "tt0114369",
+    "kind": "movie",
+    "name": "Seven",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mystery"
+    ],
+    "year": 1995,
+    "rating": 8.6,
+    "anime": false
+  },
+  {
+    "id": "tt0114814",
+    "kind": "movie",
+    "name": "The Usual Suspects",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mystery"
+    ],
+    "year": 1995,
+    "rating": 8.5,
+    "anime": false
+  },
+  {
+    "id": "tt0119698",
+    "kind": "movie",
+    "name": "Princess Mononoke",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Fantasy"
+    ],
+    "year": 1997,
+    "rating": 8.3,
+    "anime": true
+  },
+  {
+    "id": "tt0120689",
+    "kind": "movie",
+    "name": "The Green Mile",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Fantasy"
+    ],
+    "year": 1999,
+    "rating": 8.6,
+    "anime": false
+  },
+  {
+    "id": "tt0120815",
+    "kind": "movie",
+    "name": "Saving Private Ryan",
+    "genres": [
+      "Drama",
+      "War"
+    ],
+    "year": 1998,
+    "rating": 8.6,
+    "anime": false
+  },
+  {
+    "id": "tt0137523",
+    "kind": "movie",
+    "name": "Fight Club",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "year": 1999,
+    "rating": 8.8,
+    "anime": false
+  },
+  {
+    "id": "tt0141842",
+    "kind": "series",
+    "name": "The Sopranos",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "year": 1999,
+    "rating": 9.2,
+    "anime": false
+  },
+  {
+    "id": "tt0209144",
+    "kind": "movie",
+    "name": "Memento",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "year": 2001,
+    "rating": 8.4,
+    "anime": false
+  },
+  {
+    "id": "tt0245429",
+    "kind": "movie",
+    "name": "Spirited Away",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Family"
+    ],
+    "year": 2003,
+    "rating": 8.6,
+    "anime": true
+  },
+  {
+    "id": "tt0306414",
+    "kind": "series",
+    "name": "The Wire",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "year": 2002,
+    "rating": 9.3,
+    "anime": false
+  },
+  {
+    "id": "tt0364569",
+    "kind": "movie",
+    "name": "Oldboy",
+    "genres": [
+      "Action",
+      "Drama",
+      "Mystery"
+    ],
+    "year": 2003,
+    "rating": 8.3,
+    "anime": false
+  },
+  {
+    "id": "tt0386676",
+    "kind": "series",
+    "name": "The Office",
+    "genres": [
+      "Comedy"
+    ],
+    "year": 2005,
+    "rating": 9,
+    "anime": false
+  },
+  {
+    "id": "tt0388629",
+    "kind": "series",
+    "name": "One Piece",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "year": 1999,
+    "rating": 9,
+    "anime": true
+  },
+  {
+    "id": "tt0407887",
+    "kind": "movie",
+    "name": "The Departed",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "year": 2006,
+    "rating": 8.5,
+    "anime": false
+  },
+  {
+    "id": "tt0409591",
+    "kind": "series",
+    "name": "Naruto",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "year": 2002,
+    "rating": 8.4,
+    "anime": true
+  },
+  {
+    "id": "tt0468569",
+    "kind": "movie",
+    "name": "The Dark Knight",
+    "genres": [
+      "Crime",
+      "Thriller"
+    ],
+    "year": 2008,
+    "rating": 9.1,
+    "anime": false
+  },
+  {
+    "id": "tt0469494",
+    "kind": "movie",
+    "name": "There Will Be Blood",
+    "genres": [
+      "Drama"
+    ],
+    "year": 2008,
+    "rating": 8.2,
+    "anime": false
+  },
+  {
+    "id": "tt0475784",
+    "kind": "series",
+    "name": "Westworld",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Sci-Fi"
+    ],
+    "year": 2016,
+    "rating": 8.4,
+    "anime": false
+  },
+  {
+    "id": "tt0477348",
+    "kind": "movie",
+    "name": "No Country for Old Men",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "year": 2007,
+    "rating": 8.2,
+    "anime": false
+  },
+  {
+    "id": "tt0482571",
+    "kind": "movie",
+    "name": "The Prestige",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Sci-Fi"
+    ],
+    "year": 2006,
+    "rating": 8.5,
+    "anime": false
+  },
+  {
+    "id": "tt0816692",
+    "kind": "movie",
+    "name": "Interstellar",
+    "genres": [
+      "Adventure",
+      "Sci-Fi"
+    ],
+    "year": 2014,
+    "rating": 8.7,
+    "anime": false
+  },
+  {
+    "id": "tt0903747",
+    "kind": "series",
+    "name": "Breaking Bad",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "year": 2008,
+    "rating": 9.5,
+    "anime": false
+  },
+  {
+    "id": "tt0944947",
+    "kind": "series",
+    "name": "Game of Thrones",
+    "genres": [
+      "Drama",
+      "Fantasy"
+    ],
+    "year": 2011,
+    "rating": 9.2,
+    "anime": false
+  },
+  {
+    "id": "tt0947798",
+    "kind": "movie",
+    "name": "Black Swan",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "year": 2010,
+    "rating": 8,
+    "anime": false
+  },
+  {
+    "id": "tt0993846",
+    "kind": "movie",
+    "name": "The Wolf of Wall Street",
+    "genres": [
+      "Biography",
+      "Comedy",
+      "Crime"
+    ],
+    "year": 2013,
+    "rating": 8.2,
+    "anime": false
+  },
+  {
+    "id": "tt10623646",
+    "kind": "series",
+    "name": "Paper Girls",
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Sci-Fi"
+    ],
+    "year": 2022,
+    "rating": 7.3,
+    "anime": false
+  },
+  {
+    "id": "tt11280740",
+    "kind": "series",
+    "name": "Severance",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Sci-Fi"
+    ],
+    "year": 2022,
+    "rating": 8.6,
+    "anime": false
+  },
+  {
+    "id": "tt1130884",
+    "kind": "movie",
+    "name": "Shutter Island",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "year": 2010,
+    "rating": 8.2,
+    "anime": false
+  },
+  {
+    "id": "tt1160419",
+    "kind": "movie",
+    "name": "Dune",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "year": 2021,
+    "rating": 8,
+    "anime": false
+  },
+  {
+    "id": "tt11680642",
+    "kind": "series",
+    "name": "Pantheon",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "year": 2022,
+    "rating": 8.5,
+    "anime": false
+  },
+  {
+    "id": "tt1190634",
+    "kind": "series",
+    "name": "The Boys",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Crime"
+    ],
+    "year": 2019,
+    "rating": 8.5,
+    "anime": false
+  },
+  {
+    "id": "tt1196946",
+    "kind": "series",
+    "name": "The Mentalist",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mystery"
+    ],
+    "year": 2008,
+    "rating": 8.2,
+    "anime": false
+  },
+  {
+    "id": "tt12262202",
+    "kind": "series",
+    "name": "The Acolyte",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "year": 2024,
+    "rating": 4.3,
+    "anime": false
+  },
+  {
+    "id": "tt1259528",
+    "kind": "movie",
+    "name": "Den of Thieves",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "year": 2018,
+    "rating": 7,
+    "anime": false
+  },
+  {
+    "id": "tt1312171",
+    "kind": "series",
+    "name": "The Umbrella Academy",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy"
+    ],
+    "year": 2019,
+    "rating": 7.8,
+    "anime": false
+  },
+  {
+    "id": "tt13443470",
+    "kind": "series",
+    "name": "Wednesday",
+    "genres": [
+      "Comedy",
+      "Crime",
+      "Fantasy"
+    ],
+    "year": 2022,
+    "rating": 8,
+    "anime": false
+  },
+  {
+    "id": "tt13659418",
+    "kind": "series",
+    "name": "Pam & Tommy",
+    "genres": [
+      "Biography",
+      "Comedy",
+      "Drama"
+    ],
+    "year": 2022,
+    "rating": 7.2,
+    "anime": false
+  },
+  {
+    "id": "tt1375666",
+    "kind": "movie",
+    "name": "Inception",
+    "genres": [
+      "Adventure",
+      "Sci-Fi",
+      "Thriller"
+    ],
+    "year": 2010,
+    "rating": 8.8,
+    "anime": false
+  },
+  {
+    "id": "tt13875494",
+    "kind": "series",
+    "name": "Tracker",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "year": 2024,
+    "rating": 7.2,
+    "anime": false
+  },
+  {
+    "id": "tt1392190",
+    "kind": "movie",
+    "name": "Mad Max: Fury Road",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Sci-Fi"
+    ],
+    "year": 2015,
+    "rating": 8.1,
+    "anime": false
+  },
+  {
+    "id": "tt1392214",
+    "kind": "movie",
+    "name": "Prisoners",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mystery"
+    ],
+    "year": 2013,
+    "rating": 8.2,
+    "anime": false
+  },
+  {
+    "id": "tt14449470",
+    "kind": "series",
+    "name": "FBI: International",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Crime"
+    ],
+    "year": 2021,
+    "rating": 6.7,
+    "anime": false
+  },
+  {
+    "id": "tt14688458",
+    "kind": "series",
+    "name": "Silo",
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Mystery"
+    ],
+    "year": 2023,
+    "rating": 8.1,
+    "anime": false
+  },
+  {
+    "id": "tt1475582",
+    "kind": "series",
+    "name": "Sherlock",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mystery"
+    ],
+    "year": 2010,
+    "rating": 9,
+    "anime": false
+  },
+  {
+    "id": "tt1489428",
+    "kind": "series",
+    "name": "Justified",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "year": 2010,
+    "rating": 8.6,
+    "anime": false
+  },
+  {
+    "id": "tt1520211",
+    "kind": "series",
+    "name": "The Walking Dead",
+    "genres": [
+      "Drama",
+      "Horror",
+      "Thriller"
+    ],
+    "year": 2010,
+    "rating": 8.1,
+    "anime": false
+  },
+  {
+    "id": "tt15398776",
+    "kind": "movie",
+    "name": "Oppenheimer",
+    "genres": [
+      "Biography",
+      "Drama",
+      "History"
+    ],
+    "year": 2023,
+    "rating": 8.2,
+    "anime": false
+  },
+  {
+    "id": "tt1796960",
+    "kind": "series",
+    "name": "Homeland",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mystery"
+    ],
+    "year": 2011,
+    "rating": 8.3,
+    "anime": false
+  },
+  {
+    "id": "tt1853728",
+    "kind": "movie",
+    "name": "Django Unchained",
+    "genres": [
+      "Drama",
+      "Western"
+    ],
+    "year": 2012,
+    "rating": 8.5,
+    "anime": false
+  },
+  {
+    "id": "tt1856010",
+    "kind": "series",
+    "name": "House of Cards",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "year": 2013,
+    "rating": 8.6,
+    "anime": false
+  },
+  {
+    "id": "tt1856101",
+    "kind": "movie",
+    "name": "Blade Runner 2049",
+    "genres": [
+      "Action",
+      "Drama",
+      "Mystery"
+    ],
+    "year": 2017,
+    "rating": 8,
+    "anime": false
+  },
+  {
+    "id": "tt1870479",
+    "kind": "series",
+    "name": "The Newsroom",
+    "genres": [
+      "Drama"
+    ],
+    "year": 2012,
+    "rating": 8.6,
+    "anime": false
+  },
+  {
+    "id": "tt1898069",
+    "kind": "series",
+    "name": "American Gods",
+    "genres": [
+      "Drama",
+      "Fantasy",
+      "Mystery"
+    ],
+    "year": 2017,
+    "rating": 7.6,
+    "anime": false
+  },
+  {
+    "id": "tt2267998",
+    "kind": "movie",
+    "name": "Gone Girl",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Thriller"
+    ],
+    "year": 2014,
+    "rating": 8.1,
+    "anime": false
+  },
+  {
+    "id": "tt2306299",
+    "kind": "series",
+    "name": "Vikings",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "year": 2013,
+    "rating": 8.5,
+    "anime": false
+  },
+  {
+    "id": "tt2356777",
+    "kind": "series",
+    "name": "True Detective",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mystery"
+    ],
+    "year": 2014,
+    "rating": 8.8,
+    "anime": false
+  },
+  {
+    "id": "tt2442560",
+    "kind": "series",
+    "name": "Peaky Blinders",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "year": 2013,
+    "rating": 8.7,
+    "anime": false
+  },
+  {
+    "id": "tt2802850",
+    "kind": "series",
+    "name": "Fargo",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "year": 2014,
+    "rating": 8.8,
+    "anime": false
+  },
+  {
+    "id": "tt2861424",
+    "kind": "series",
+    "name": "Rick and Morty",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "year": 2013,
+    "rating": 9,
+    "anime": false
+  },
+  {
+    "id": "tt2911666",
+    "kind": "movie",
+    "name": "John Wick",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "year": 2014,
+    "rating": 7.5,
+    "anime": false
+  },
+  {
+    "id": "tt3032476",
+    "kind": "series",
+    "name": "Better Call Saul",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "year": 2015,
+    "rating": 9,
+    "anime": false
+  },
+  {
+    "id": "tt3397884",
+    "kind": "movie",
+    "name": "Sicario",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "year": 2015,
+    "rating": 7.7,
+    "anime": false
+  },
+  {
+    "id": "tt3581920",
+    "kind": "series",
+    "name": "The Last of Us",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "year": 2023,
+    "rating": 8.4,
+    "anime": false
+  },
+  {
+    "id": "tt4574334",
+    "kind": "series",
+    "name": "Stranger Things",
+    "genres": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "year": 2016,
+    "rating": 8.6,
+    "anime": false
+  },
+  {
+    "id": "tt5027774",
+    "kind": "movie",
+    "name": "Three Billboards Outside Ebbing, Missouri",
+    "genres": [
+      "Comedy",
+      "Crime",
+      "Drama"
+    ],
+    "year": 2017,
+    "rating": 8.1,
+    "anime": false
+  },
+  {
+    "id": "tt5071412",
+    "kind": "series",
+    "name": "Ozark",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "year": 2017,
+    "rating": 8.4,
+    "anime": false
+  },
+  {
+    "id": "tt5290382",
+    "kind": "series",
+    "name": "Mindhunter",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mystery"
+    ],
+    "year": 2017,
+    "rating": 8.6,
+    "anime": false
+  },
+  {
+    "id": "tt5339440",
+    "kind": "series",
+    "name": "One Day at a Time",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "year": 2017,
+    "rating": 8.1,
+    "anime": false
+  },
+  {
+    "id": "tt5753856",
+    "kind": "series",
+    "name": "Dark",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mystery"
+    ],
+    "year": 2017,
+    "rating": 8.7,
+    "anime": false
+  },
+  {
+    "id": "tt6751668",
+    "kind": "movie",
+    "name": "Parasite",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "year": 2019,
+    "rating": 8.5,
+    "anime": false
+  },
+  {
+    "id": "tt7660850",
+    "kind": "series",
+    "name": "Succession",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "year": 2018,
+    "rating": 8.8,
+    "anime": false
+  },
+  {
+    "id": "tt9362722",
+    "kind": "movie",
+    "name": "Spider-Man: Across the Spider-Verse",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "year": 2023,
+    "rating": 8.5,
+    "anime": false
+  },
+  {
+    "id": "tt9813792",
+    "kind": "series",
+    "name": "From",
+    "genres": [
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "year": 2022,
+    "rating": 7.7,
+    "anime": false
+  }
+]
