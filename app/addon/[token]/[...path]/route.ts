@@ -2,6 +2,7 @@ import { after } from "next/server";
 import { manifest, meta, kinds } from "../../../../lib/rank";
 import { store } from "../../../../lib/store";
 import { refresh, rows } from "../../../../lib/service";
+import { origin } from "../../../../lib/simkl";
 const headers = {
   "Access-Control-Allow-Origin": "*",
   "Cache-Control": "private, no-store",
@@ -27,7 +28,11 @@ export async function GET(
   if (token !== s.install) return missing();
   if (path.join("/") === "manifest.json")
     return Response.json(
-      { ...manifest, name: s.stamp ? "NextUp" : "NextUp · Sample" },
+      {
+        ...manifest,
+        name: s.stamp ? "NextUp" : "NextUp · Sample",
+        logo: origin() + "/logo.png",
+      },
       { headers },
     );
   const kind = kinds.find(
