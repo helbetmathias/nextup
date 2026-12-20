@@ -141,12 +141,20 @@ function Backdrop({ item }: { item: Pick }) {
   }, [item.background, current]);
   useEffect(() => {
     if (!prev) return;
-    const timer = setTimeout(() => setPrev(""), 580);
+    const timer = setTimeout(() => setPrev(""), 460);
     return () => clearTimeout(timer);
   }, [prev]);
+  if (!prev && !current) return null;
   return (
-    <>
-      {prev && <img className="backdrop backdropPrev" alt="" src={prev} />}
+    <div className="backdropFrame" aria-hidden="true">
+      {prev && (
+        <img
+          key={"prev-" + prev}
+          className="backdrop backdropOut"
+          alt=""
+          src={prev}
+        />
+      )}
       {current && (
         <img
           key={current}
@@ -156,7 +164,7 @@ function Backdrop({ item }: { item: Pick }) {
           onError={() => setCurrent("")}
         />
       )}
-    </>
+    </div>
   );
 }
 function scrollBehavior() {
